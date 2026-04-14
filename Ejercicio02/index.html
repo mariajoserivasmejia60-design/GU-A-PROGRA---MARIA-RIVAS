@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ejercicio 02 - Planilla</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        gap: 14px;
+      }
+
+      .card {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 14px;
+      }
+
+      h1, h2, h3, p {
+        margin: 0;
+      }
+
+      .subtitle {
+        margin-top: 6px;
+      }
+
+      .form-grid {
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 10px;
+        align-items: end;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      input {
+        height: 36px;
+        border: 1px solid #999;
+        border-radius: 6px;
+        padding: 0 8px;
+      }
+
+      button {
+        height: 36px;
+        border: 1px solid #999;
+        border-radius: 6px;
+        background: #f0f0f0;
+        cursor: pointer;
+        font-weight: 700;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+
+      th, td {
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+        padding: 8px;
+      }
+
+      th {
+        background: #f5f5f5;
+      }
+
+      .summary {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
+
+      .item {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .item p {
+        margin-top: 6px;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      @media (max-width: 900px) {
+        .form-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .summary {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Sistema de Planilla</h1>
+        <p class="subtitle">Registra empleados y calcula salario base, horas extra y salario final.</p>
+
+        <form id="payrollForm" class="form-grid">
+          <div class="field">
+            <label for="name">Nombre del empleado</label>
+            <input id="name" type="text" placeholder="Ejemplo: Carlos Perez" required />
+          </div>
+          <div class="field">
+            <label for="hourlyRate">Salario por hora</label>
+            <input id="hourlyRate" type="number" min="0" step="0.01" required />
+          </div>
+          <div class="field">
+            <label for="hoursWorked">Horas trabajadas</label>
+            <input id="hoursWorked" type="number" min="0" step="0.01" required />
+          </div>
+          <button type="submit">Agregar</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Tabla de planilla</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Empleado</th>
+              <th>Salario/Hora</th>
+              <th>Horas</th>
+              <th>Salario Base</th>
+              <th>Pago Horas Extra</th>
+              <th>Salario Final</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr id="emptyRow">
+              <td colspan="7">No hay empleados registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Resultados finales</h2>
+        <div class="summary">
+          <div class="item">
+            <h3>Total pagado en planilla</h3>
+            <p id="totalPayroll">L 0.00</p>
+          </div>
+          <div class="item">
+            <h3>Empleado con mayor salario</h3>
+            <p id="highestSalary">-</p>
+          </div>
+          <div class="item">
+            <h3>Empleado con menor salario</h3>
+            <p id="lowestSalary">-</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "ejercicio11-servicios-tecnicos",
+  "version": "1.0.0",
+  "description": "Sistema de servicios tecnicos con Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.0"
+  }
+}

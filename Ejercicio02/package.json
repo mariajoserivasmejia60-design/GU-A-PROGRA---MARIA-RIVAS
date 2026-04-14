@@ -1,0 +1,12 @@
+{
+  "name": "ejercicio02-planilla",
+  "version": "1.0.0",
+  "description": "Sistema de planilla de empleados",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.0.2"
+  }
+}

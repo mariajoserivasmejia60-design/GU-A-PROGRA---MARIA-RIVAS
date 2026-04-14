@@ -1,0 +1,12 @@
+{
+  "name": "ejercicio07-restaurante",
+  "version": "1.0.0",
+  "description": "Sistema de pedidos de restaurante con Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.0"
+  }
+}

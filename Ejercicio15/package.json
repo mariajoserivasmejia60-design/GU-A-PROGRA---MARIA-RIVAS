@@ -1,0 +1,12 @@
+{
+  "name": "ejercicio15-produccion",
+  "version": "1.0.0",
+  "description": "Sistema de control de produccion con Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.0"
+  }
+}

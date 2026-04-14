@@ -1,0 +1,12 @@
+{
+  "name": "ejercicio12-encomiendas",
+  "version": "1.0.0",
+  "description": "Sistema de encomiendas con Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.0"
+  }
+}

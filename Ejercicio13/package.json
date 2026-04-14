@@ -1,0 +1,12 @@
+{
+  "name": "ejercicio13-ventas-vendedor",
+  "version": "1.0.0",
+  "description": "Sistema de ventas por vendedor con Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.0"
+  }
+}

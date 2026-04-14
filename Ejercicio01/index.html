@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Estudiantes</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        display: grid;
+        gap: 14px;
+      }
+
+      .card {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 16px;
+      }
+
+      h1, h2, h3 {
+        margin: 0;
+      }
+
+      .subtitle {
+        margin-top: 6px;
+      }
+
+      .form-grid {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 2.2fr repeat(3, 1fr) 1fr;
+        gap: 10px;
+        align-items: end;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      label {
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      input {
+        height: 38px;
+        border: 1px solid #999;
+        border-radius: 6px;
+        padding: 0 10px;
+        font-size: 14px;
+      }
+
+      button {
+        height: 38px;
+        border: 1px solid #999;
+        border-radius: 6px;
+        background: #f5f5f5;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+      }
+
+      th, td {
+        border-bottom: 1px solid #ddd;
+        text-align: left;
+        padding: 10px;
+        font-size: 14px;
+      }
+
+      th {
+        background: #f5f5f5;
+      }
+
+      .ok {
+        font-weight: 700;
+      }
+
+      .bad {
+        font-weight: 700;
+      }
+
+      .summary {
+        margin-top: 10px;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(120px, 1fr));
+        gap: 10px;
+      }
+
+      .item {
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .item p {
+        margin: 6px 0 0;
+        font-size: 18px;
+        font-weight: 700;
+      }
+
+      @media (max-width: 900px) {
+        .form-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .summary {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Registro de Estudiantes</h1>
+        <p class="subtitle">Captura nombre y tres notas para calcular resultados automaticamente.</p>
+
+        <form id="studentForm" class="form-grid">
+          <div class="field">
+            <label for="name">Nombre</label>
+            <input id="name" type="text" placeholder="Ejemplo: Maria Gomez" required />
+          </div>
+          <div class="field">
+            <label for="grade1">Nota 1</label>
+            <input id="grade1" type="number" min="0" max="100" step="0.01" required />
+          </div>
+          <div class="field">
+            <label for="grade2">Nota 2</label>
+            <input id="grade2" type="number" min="0" max="100" step="0.01" required />
+          </div>
+          <div class="field">
+            <label for="grade3">Nota 3</label>
+            <input id="grade3" type="number" min="0" max="100" step="0.01" required />
+          </div>
+          <button type="submit">Agregar</button>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Tabla de resultados</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Nota 1</th>
+              <th>Nota 2</th>
+              <th>Nota 3</th>
+              <th>Promedio</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr id="emptyRow">
+              <td colspan="7">No hay estudiantes registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Resumen general</h2>
+        <div class="summary">
+          <div class="item"><h3>Promedio general</h3><p id="groupAverage">0.00</p></div>
+          <div class="item"><h3>Mayor promedio</h3><p id="maxAverage">-</p></div>
+          <div class="item"><h3>Menor promedio</h3><p id="minAverage">-</p></div>
+          <div class="item"><h3>Aprobados</h3><p id="approvedCount">0</p></div>
+          <div class="item"><h3>Reprobados</h3><p id="failedCount">0</p></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "ejercicio09-repuestos",
+  "version": "1.0.0",
+  "description": "Sistema de ventas de repuestos con Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.0"
+  }
+}

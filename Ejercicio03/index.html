@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Control de Inventario</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 24px;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .container {
+        max-width: 1180px;
+        margin: 0 auto;
+        display: grid;
+        gap: 16px;
+      }
+
+      .card {
+        background: #ffffff;
+        border: 1px solid #bfbfbf;
+        border-radius: 8px;
+        padding: 18px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+
+      .subtitle {
+        margin-top: 8px;
+        color: #333333;
+      }
+
+      .form-grid {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: 2fr 1.3fr repeat(3, 1fr) auto;
+        gap: 12px;
+        align-items: end;
+      }
+
+      .field {
+        display: grid;
+        gap: 6px;
+      }
+
+      label {
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      input {
+        height: 40px;
+        border: 1px solid #999999;
+        border-radius: 6px;
+        padding: 0 12px;
+        font-size: 14px;
+        outline: none;
+      }
+
+      input:focus {
+        border-color: #666666;
+      }
+
+      button {
+        height: 40px;
+        border: 1px solid #999999;
+        border-radius: 6px;
+        padding: 0 18px;
+        background: #f2f2f2;
+        color: #000000;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      button:hover {
+        background: #e6e6e6;
+      }
+
+      .form-message {
+        grid-column: 1 / -1;
+        min-height: 20px;
+        color: #a00000;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .input-error {
+        border-color: #a00000;
+        background: #fafafa;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 14px;
+      }
+
+      th,
+      td {
+        padding: 12px 10px;
+        border-bottom: 1px solid #e5e7eb;
+        text-align: left;
+        font-size: 14px;
+      }
+
+      th {
+        background: #f2f2f2;
+        color: #000000;
+      }
+
+      .summary {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(180px, 1fr));
+        gap: 12px;
+      }
+
+      .item {
+        border: 1px solid #bfbfbf;
+        border-radius: 8px;
+        padding: 14px;
+        background: #ffffff;
+      }
+
+      .item p {
+        margin-top: 8px;
+        font-size: 22px;
+        font-weight: 800;
+        color: #000000;
+      }
+
+      @media (max-width: 980px) {
+        .form-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .summary {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <h1>Control de Inventario</h1>
+        <p class="subtitle">Registra productos, calcula su valor total y la ganancia potencial de cada uno.</p>
+
+        <form id="productForm" class="form-grid">
+          <div class="field">
+            <label for="name">Nombre del producto</label>
+            <input id="name" type="text" placeholder="Ejemplo: Laptop Lenovo" required />
+          </div>
+          <div class="field">
+            <label for="category">Categoria</label>
+            <input id="category" type="text" placeholder="Ejemplo: Tecnologia" required />
+          </div>
+          <div class="field">
+            <label for="purchasePrice">Precio compra</label>
+            <input id="purchasePrice" type="number" min="0" step="0.01" required />
+          </div>
+          <div class="field">
+            <label for="salePrice">Precio venta</label>
+            <input id="salePrice" type="number" min="0" step="0.01" required />
+          </div>
+          <div class="field">
+            <label for="quantity">Cantidad</label>
+            <input id="quantity" type="number" min="0" step="1" required />
+          </div>
+          <button type="submit">Agregar</button>
+          <p id="formMessage" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>Productos registrados</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nombre</th>
+              <th>Categoria</th>
+              <th>Compra</th>
+              <th>Venta</th>
+              <th>Cantidad</th>
+              <th>Valor inventario</th>
+              <th>Ganancia potencial</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr id="emptyRow">
+              <td colspan="8">No hay productos registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>Resumen general</h2>
+        <div class="summary">
+          <div class="item">
+            <h3>Valor total inventario</h3>
+            <p id="totalInventoryValue">Lps 0.00</p>
+          </div>
+          <div class="item">
+            <h3>Ganancia total potencial</h3>
+            <p id="totalPotentialProfit">Lps 0.00</p>
+          </div>
+          <div class="item">
+            <h3>Producto con mayor valor</h3>
+            <p id="highestValueProduct">-</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>

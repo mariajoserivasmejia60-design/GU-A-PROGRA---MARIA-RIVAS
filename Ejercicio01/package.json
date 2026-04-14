@@ -1,0 +1,12 @@
+{
+  "name": "registro-estudiantes",
+  "version": "1.0.0",
+  "description": "Sistema para registrar estudiantes y calcular promedios",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^31.0.2"
+  }
+}

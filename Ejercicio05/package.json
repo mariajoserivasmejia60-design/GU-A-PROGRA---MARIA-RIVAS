@@ -1,0 +1,12 @@
+{
+  "name": "ejercicio05-energia",
+  "version": "1.0.0",
+  "description": "Sistema de consumo electrico con Electron",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^37.2.0"
+  }
+}

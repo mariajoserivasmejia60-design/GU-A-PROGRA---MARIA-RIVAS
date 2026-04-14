@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registro de Pacientes</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        padding: 20px;
+        font-family: Arial, sans-serif;
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .contenedor {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      .caja {
+        border: 1px solid #000000;
+        padding: 15px;
+        margin-bottom: 18px;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      .formulario {
+        display: grid;
+        grid-template-columns: 1.5fr 0.8fr 1fr auto;
+        gap: 10px;
+        align-items: end;
+      }
+
+      .campo {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      label {
+        font-weight: bold;
+      }
+
+      input,
+      select,
+      button {
+        height: 36px;
+        border: 1px solid #000000;
+        background: #ffffff;
+        color: #000000;
+        padding: 6px 8px;
+      }
+
+      button {
+        cursor: pointer;
+      }
+
+      .mensaje {
+        margin-top: 10px;
+        min-height: 20px;
+        font-weight: bold;
+      }
+
+      .error {
+        border: 2px solid #000000;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th,
+      td {
+        border: 1px solid #000000;
+        padding: 8px;
+        text-align: left;
+      }
+
+      th {
+        background: #ffffff;
+      }
+
+      .resumen {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 10px;
+      }
+
+      .dato {
+        border: 1px solid #000000;
+        padding: 10px;
+      }
+
+      .dato p {
+        margin: 5px 0 0;
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      .lista {
+        line-height: 1.8;
+      }
+
+      @media (max-width: 900px) {
+        .formulario,
+        .resumen {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="contenedor">
+      <div class="caja">
+        <h1>Sistema de Registro de Pacientes</h1>
+        <p>
+          Consulta general: L 500 - Especialista: L 750 - Emergencia: L 900
+        </p>
+        <p>
+          Descuento de 15% para menores de 12 años, descuento de 20% para
+          mayores o iguales a 60 años y recargo de 10% en emergencia.
+        </p>
+
+        <form id="formPaciente" class="formulario">
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" type="text" placeholder="Ingrese el nombre" />
+          </div>
+
+          <div class="campo">
+            <label for="edad">Edad</label>
+            <input id="edad" type="number" min="0" placeholder="Edad" />
+          </div>
+
+          <div class="campo">
+            <label for="consulta">Tipo de consulta</label>
+            <select id="consulta">
+              <option value="">Seleccione</option>
+              <option value="General">General</option>
+              <option value="Especialista">Especialista</option>
+              <option value="Emergencia">Emergencia</option>
+            </select>
+          </div>
+
+          <button type="submit">Registrar</button>
+        </form>
+
+        <div id="mensaje" class="mensaje"></div>
+      </div>
+
+      <div class="caja">
+        <h2>Tabla de pacientes</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>No.</th>
+              <th>Nombre</th>
+              <th>Edad</th>
+              <th>Consulta</th>
+              <th>Precio base</th>
+              <th>Ajuste</th>
+              <th>Total a pagar</th>
+            </tr>
+          </thead>
+          <tbody id="tablaPacientes">
+            <tr id="filaVacia">
+              <td colspan="7">No hay pacientes registrados.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="caja">
+        <h2>Resumen final</h2>
+        <div class="resumen">
+          <div class="dato">
+            <h3>Total de pacientes</h3>
+            <p id="totalPacientes">0</p>
+          </div>
+          <div class="dato">
+            <h3>Total recaudado</h3>
+            <p id="totalRecaudado">L 0.00</p>
+          </div>
+          <div class="dato">
+            <h3>Consultas generales</h3>
+            <p id="totalGeneral">0</p>
+          </div>
+          <div class="dato">
+            <h3>Especialistas</h3>
+            <p id="totalEspecialista">0</p>
+          </div>
+          <div class="dato">
+            <h3>Emergencias</h3>
+            <p id="totalEmergencia">0</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./renderer.js"></script>
+  </body>
+</html>
